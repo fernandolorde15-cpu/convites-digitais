@@ -10,13 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Great+Vibes&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
- --cream:#fbf3ec;--card:#fff9f4;--red:#8e0e1c;--red-dark:#650914;
- --ink:#2a1216;--muted:#76565b;--line:rgba(142,14,28,.2);
- --blush:#ead0c9;--gold:#b58a55;
+ --cream:#fff8f2;--card:#fffdfb;--red:#8e2636;--red-dark:#70202d;
+ --ink:#35252a;--muted:#806b6d;--line:rgba(142,38,54,.17);
+ --blush:#f0dcd5;--gold:#b18a62;--page:#f5ece5;--rosewash:#f8eeea;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#f2e5dc;color:var(--ink);font-family:"Work Sans",sans-serif;overflow-x:hidden}
+body{margin:0;background:linear-gradient(180deg,#f7eee8 0%,#f3e9e2 100%);color:var(--ink);font-family:"Work Sans",sans-serif;font-size:16px;line-height:1.65;overflow-x:hidden}
 .page{width:100%;max-width:760px;margin:auto;padding:0 18px 36px}
 section{position:relative}
 .hero{
@@ -30,42 +30,42 @@ section{position:relative}
 .deco{position:absolute;font-size:clamp(32px,8vw,58px);opacity:.8;filter:drop-shadow(0 5px 3px #50000015)}
 .d1{top:24px;left:22px}.d2{top:24px;right:22px}.d3{bottom:22px;left:22px}.d4{bottom:22px;right:22px}
 .kiss{color:var(--red);letter-spacing:7px;font-size:20px;margin:8px 0 18px}
-.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:var(--muted);font-weight:600}
-.hero h1{font:600 clamp(42px,10vw,72px)/1 "Bodoni Moda",serif;color:var(--red);margin:16px 0 8px}
-.intro,.quote{font:500 clamp(17px,4vw,22px)/1.4 "Bodoni Moda",serif;color:var(--red);max-width:430px;margin:14px auto}
-.name{font:clamp(64px,15vw,104px)/1.12 "Great Vibes",cursive;color:var(--red);margin:10px 0 20px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.22em;color:var(--muted);font-weight:600}
+.hero h1{font:600 clamp(46px,10.5vw,78px)/1.04 "Bodoni Moda",serif;color:var(--red);margin:16px 0 8px}
+.intro,.quote{font:500 clamp(19px,4.2vw,24px)/1.5 "Bodoni Moda",serif;color:var(--red);max-width:430px;margin:14px auto}
+.name{font:clamp(70px,16vw,112px)/1.14 "Great Vibes",cursive;color:var(--red);margin:10px 0 20px}
 .date{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;max-width:540px;border-block:1px solid var(--line);margin:22px 0;padding:16px 0}
 .date>div{padding:4px 8px}.date>div+div{border-left:1px solid var(--line)}
-.date span{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
-.date strong{font:600 clamp(14px,3.7vw,20px)/1.3 "Bodoni Moda",serif;color:var(--red)}
+.date span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.date strong{font:600 clamp(17px,3.9vw,22px)/1.4 "Bodoni Moda",serif;color:var(--red)}
 .countdown{display:flex;justify-content:center;gap:9px;margin:20px auto 24px;flex-wrap:wrap}
-.time{background:#8e0e1c0d;border:1px solid var(--line);border-radius:11px;min-width:62px;padding:9px 8px}
-.time b{display:block;font:600 26px "Bodoni Moda",serif;color:var(--red)}
-.time small{font-size:9px;text-transform:uppercase;color:var(--muted)}
-.small{font-size:12px;color:var(--muted);line-height:1.7}
+.time{background:rgba(255,255,255,.62);border:1px solid var(--line);border-radius:13px;min-width:68px;padding:11px 10px;box-shadow:0 5px 16px rgba(75,35,39,.035)}
+.time b{display:block;font:600 30px "Bodoni Moda",serif;color:var(--red)}
+.time small{font-size:10px;text-transform:uppercase;color:var(--muted)}
+.small{font-size:14px;color:var(--muted);line-height:1.8}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px auto}
-.btn{border:0;border-radius:30px;padding:13px 22px;background:var(--red);color:white;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .25s,background .25s}
+.btn{border:0;border-radius:30px;padding:14px 24px;background:var(--red);color:white;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .25s,background .25s}
 .btn:hover{transform:translateY(-2px);background:var(--red-dark)}
 .btn.alt{background:transparent;color:var(--red);border:1px solid var(--red)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .scroll-hint{position:absolute;bottom:20px;font-size:10px;letter-spacing:.16em;color:var(--muted);opacity:.7}
 .divider{width:1px;height:54px;background:linear-gradient(var(--red),transparent);margin:0 auto}
-.content-section{max-width:620px;margin:0 auto;padding:66px 28px;text-align:center}
-.kicker{font:italic 500 27px "Bodoni Moda",serif;color:var(--red);margin-bottom:25px}
+.content-section{max-width:620px;margin:0 auto;padding:76px 30px;text-align:center}
+.kicker{font:italic 500 clamp(29px,5vw,35px) "Bodoni Moda",serif;color:var(--red);margin-bottom:25px}
 .detail-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);text-align:left}
 .detail-row:first-of-type{border-top:1px solid var(--line)}
-.detail-label{font-size:10px;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
-.detail-value{font:500 18px "Bodoni Moda",serif;text-align:right;color:var(--red)}
-.gifts{font:18px/1.6 "Bodoni Moda",serif;color:var(--red);max-width:450px;margin:0 auto}
-.gifts b{display:block;font:600 10px "Work Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.detail-label{font-size:12px;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+.detail-value{font:500 21px "Bodoni Moda",serif;text-align:right;color:var(--red)}
+.gifts{font:20px/1.75 "Bodoni Moda",serif;color:var(--red);max-width:450px;margin:0 auto}
+.gifts b{display:block;font:600 12px "Work Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
 .gift-note{margin-top:18px}
-.note{font:600 20px "Bodoni Moda",serif;color:var(--red);margin:25px 0 4px}
+.note{font:600 22px "Bodoni Moda",serif;color:var(--red);margin:25px 0 4px}
 .rsvp-intro{max-width:420px;margin:0 auto 22px}
-.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px auto;max-width:620px;box-shadow:0 12px 35px #4b0d170d}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,5vw,34px);margin:22px auto;max-width:620px;box-shadow:0 16px 42px rgba(75,35,39,.07)}
 .panel.open{display:block}
-h2{font:600 27px "Bodoni Moda",serif;color:var(--red);margin:0 0 12px}
-label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 6px}
-input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font:inherit}
+h2{font:600 31px/1.2 "Bodoni Moda",serif;color:var(--red);margin:0 0 12px}
+label{display:block;font-size:14px;font-weight:600;color:var(--muted);margin:12px 0 6px}
+input,select{width:100%;padding:15px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:16px;min-height:52px}input:focus,select:focus{outline:3px solid rgba(142,38,54,.13);border-color:var(--red)}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
 .stat{padding:11px;background:#f7eee8;border:1px solid var(--line);border-radius:10px}
 .stat span{display:block;font-size:10px;color:var(--muted)}.stat b{font:26px "Bodoni Moda",serif;color:var(--red)}
@@ -73,12 +73,13 @@ input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:
 .tablewrap{overflow:auto}table{width:100%;min-width:420px;border-collapse:collapse;font-size:12px}
 td,th{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}th{color:var(--red)}
 .tag{border-radius:20px;padding:4px 7px;background:#eee;color:#555}.yes{background:#e1f1e6;color:#17643a}.no{background:#f7e1e1;color:#9b2028}
-.footer{text-align:center;padding:30px 16px 38px}.adminlink{border:0;background:none;text-decoration:underline;color:var(--muted);font-size:11px;cursor:pointer}
+.footer{text-align:center;padding:38px 16px 44px}.adminlink{border:0;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--muted);font-size:12px;cursor:pointer}
 .status{margin-top:12px;white-space:pre-wrap}.success{color:#17643a}.error{color:#9b2028}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 .hero .eyebrow,.hero h1,.hero .intro,.hero .quote,.hero .name,.hero .date,.hero .countdown{animation:rise .85s ease-out both}
 .hero h1{animation-delay:.12s}.hero .intro{animation-delay:.22s}.hero .quote{animation-delay:.3s}.hero .name{animation-delay:.38s}.hero .date{animation-delay:.48s}.hero .countdown{animation-delay:.58s}
-@media(max-width:460px){.page{padding-inline:10px}.hero{padding-inline:16px}.date>div{padding:3px}.date span{font-size:8px}.time{min-width:54px}.content-section{padding:54px 18px}.detail-value{font-size:16px}}
+@media(max-width:460px){.page{padding-inline:10px}.hero{padding:58px 15px 76px}.date{gap:0}.date>div{padding:5px 3px}.date span{font-size:10px;letter-spacing:.08em}.date strong{font-size:16px}.time{min-width:59px;padding:10px 7px}.time b{font-size:27px}.time small{font-size:9px}.content-section{padding:62px 18px}.detail-label{font-size:10px}.detail-value{font-size:18px}.small{font-size:14px}.btn{font-size:14px;padding:13px 19px}}
+button:focus-visible,a:focus-visible{outline:3px solid rgba(142,38,54,.28);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media print{body{background:white}.page{padding:0}.panel,.footer{display:none!important}}
 </style>
@@ -219,6 +220,7 @@ $("share").onclick=()=>shareLink(location.href.split("?")[0]);
 onValue(ref(db,EVENT_PATH+"/settings/rsvpOpen"),snap=>{
   rsvpOpen=snap.exists()&&snap.val()===true;
   $("showRsvp").disabled=!rsvpOpen;
+  $("showRsvpBottom").disabled=!rsvpOpen;
   $("hint").textContent=rsvpOpen?(token?"Este é um convite individual. Preenche os teus dados para responder.":"Preenche os três campos para responder ao convite."):"As confirmações de presença estão encerradas neste momento.";
 });
 async function ensureAnonymous(){if(!auth.currentUser)await signInAnonymously(auth);return auth.currentUser;}
