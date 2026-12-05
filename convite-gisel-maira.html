@@ -9,41 +9,130 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Great+Vibes&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#fbf3ec;--card:#fff9f4;--red:#8e0e1c;--ink:#2a1216;--muted:#76565b;--line:rgba(142,14,28,.2)}
-*{box-sizing:border-box}body{margin:0;background:#f2e5dc;color:var(--ink);font-family:"Work Sans",sans-serif}.page{max-width:700px;margin:auto;padding:16px 12px 35px}
-.invite{position:relative;overflow:hidden;background:var(--cream);border:2px solid var(--red);border-radius:20px;box-shadow:0 18px 50px #4b0d171c;padding:clamp(28px,6vw,52px) clamp(20px,6vw,50px);text-align:center}
-.invite:before,.invite:after{content:"";position:absolute;top:18px;bottom:18px;width:10px;border:2px solid var(--red);border-radius:50%;opacity:.6}.invite:before{left:8px}.invite:after{right:8px}
-.deco{position:absolute;font-size:clamp(36px,8vw,65px);filter:drop-shadow(0 5px 3px #50000020)}.d1{top:7px;left:13px}.d2{top:7px;right:13px}.d3{bottom:8px;left:13px}.d4{bottom:8px;right:13px}
-.kiss{color:#a51b29;letter-spacing:8px;font-size:22px;margin:8px 0 18px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:var(--muted);font-weight:700}
-h1{font:600 clamp(42px,10vw,74px)/.98 "Bodoni Moda",serif;color:var(--red);margin:14px 0 8px}.intro,.quote{font:600 clamp(17px,4vw,22px)/1.3 "Bodoni Moda",serif;color:var(--red);max-width:420px;margin:14px auto}
-.name{font:clamp(66px,15vw,108px)/1.1 "Great Vibes",cursive;color:var(--red);margin:10px 0 18px}.date{display:grid;grid-template-columns:1fr 1fr 1fr;border-block:1px solid var(--line);margin:24px 0;padding:16px 0}.date>div{padding:4px 7px}.date>div+div{border-left:1px solid var(--red)}.date span{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}.date strong{font:600 clamp(15px,3.7vw,21px)/1.25 "Bodoni Moda",serif;color:var(--red)}
-.countdown{display:flex;justify-content:center;gap:9px;margin:22px auto}.time{background:#8e0e1c0d;border:1px solid var(--line);border-radius:11px;min-width:60px;padding:9px 7px}.time b{display:block;font:600 26px "Bodoni Moda",serif;color:var(--red)}.time small{font-size:9px;text-transform:uppercase;color:var(--muted)}
-.gifts{font:17px/1.35 "Bodoni Moda",serif;color:var(--red);max-width:420px;margin:20px auto}.gifts b{display:block;font:700 11px "Work Sans",sans-serif;letter-spacing:.15em;text-transform:uppercase;margin-bottom:7px}
-.note{font:700 21px "Bodoni Moda",serif;color:var(--red);margin:22px 0 4px}.small{font-size:12px;color:var(--muted);line-height:1.6}
-.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px auto}.btn{border:0;border-radius:30px;padding:12px 19px;background:var(--red);color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}.btn.alt{background:transparent;color:var(--red);border:1px solid var(--red)}.btn:disabled{opacity:.55;cursor:not-allowed}
-.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}.panel.open{display:block}h2{font:600 27px "Bodoni Moda",serif;color:var(--red);margin:0 0 12px}
-label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:12px 0 6px}input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font:inherit}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}.stat{padding:11px;background:#f7eee8;border:1px solid var(--line);border-radius:10px}.stat span{display:block;font-size:10px;color:var(--muted)}.stat b{font:26px "Bodoni Moda",serif;color:var(--red)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tools .btn{font-size:11px;padding:10px 13px}.tablewrap{overflow:auto}table{width:100%;min-width:420px;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}th{color:var(--red)}.tag{border-radius:20px;padding:4px 7px;background:#eee;color:#555}.yes{background:#e1f1e6;color:#17643a}.no{background:#f7e1e1;color:#9b2028}.footer{text-align:center;padding:18px}.adminlink{border:0;background:none;text-decoration:underline;color:var(--muted);font-size:11px;cursor:pointer}
+:root{
+ --cream:#fbf3ec;--card:#fff9f4;--red:#8e0e1c;--red-dark:#650914;
+ --ink:#2a1216;--muted:#76565b;--line:rgba(142,14,28,.2);
+ --blush:#ead0c9;--gold:#b58a55;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f2e5dc;color:var(--ink);font-family:"Work Sans",sans-serif;overflow-x:hidden}
+.page{width:100%;max-width:760px;margin:auto;padding:0 18px 36px}
+section{position:relative}
+.hero{
+ min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ text-align:center;padding:64px 22px 78px;background:
+ radial-gradient(ellipse 120% 55% at 50% 0%,rgba(142,14,28,.12),transparent 68%),var(--cream);
+ border-inline:1px solid var(--line);overflow:hidden
+}
+.hero:before,.hero:after{content:"";position:absolute;width:150px;height:150px;border:1px solid rgba(142,14,28,.12);border-radius:50%;pointer-events:none}
+.hero:before{top:-85px;left:-70px}.hero:after{bottom:-85px;right:-70px}
+.deco{position:absolute;font-size:clamp(32px,8vw,58px);opacity:.8;filter:drop-shadow(0 5px 3px #50000015)}
+.d1{top:24px;left:22px}.d2{top:24px;right:22px}.d3{bottom:22px;left:22px}.d4{bottom:22px;right:22px}
+.kiss{color:var(--red);letter-spacing:7px;font-size:20px;margin:8px 0 18px}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:var(--muted);font-weight:600}
+.hero h1{font:600 clamp(42px,10vw,72px)/1 "Bodoni Moda",serif;color:var(--red);margin:16px 0 8px}
+.intro,.quote{font:500 clamp(17px,4vw,22px)/1.4 "Bodoni Moda",serif;color:var(--red);max-width:430px;margin:14px auto}
+.name{font:clamp(64px,15vw,104px)/1.12 "Great Vibes",cursive;color:var(--red);margin:10px 0 20px}
+.date{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;max-width:540px;border-block:1px solid var(--line);margin:22px 0;padding:16px 0}
+.date>div{padding:4px 8px}.date>div+div{border-left:1px solid var(--line)}
+.date span{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.date strong{font:600 clamp(14px,3.7vw,20px)/1.3 "Bodoni Moda",serif;color:var(--red)}
+.countdown{display:flex;justify-content:center;gap:9px;margin:20px auto 24px;flex-wrap:wrap}
+.time{background:#8e0e1c0d;border:1px solid var(--line);border-radius:11px;min-width:62px;padding:9px 8px}
+.time b{display:block;font:600 26px "Bodoni Moda",serif;color:var(--red)}
+.time small{font-size:9px;text-transform:uppercase;color:var(--muted)}
+.small{font-size:12px;color:var(--muted);line-height:1.7}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px auto}
+.btn{border:0;border-radius:30px;padding:13px 22px;background:var(--red);color:white;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:var(--red-dark)}
+.btn.alt{background:transparent;color:var(--red);border:1px solid var(--red)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.scroll-hint{position:absolute;bottom:20px;font-size:10px;letter-spacing:.16em;color:var(--muted);opacity:.7}
+.divider{width:1px;height:54px;background:linear-gradient(var(--red),transparent);margin:0 auto}
+.content-section{max-width:620px;margin:0 auto;padding:66px 28px;text-align:center}
+.kicker{font:italic 500 27px "Bodoni Moda",serif;color:var(--red);margin-bottom:25px}
+.detail-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);text-align:left}
+.detail-row:first-of-type{border-top:1px solid var(--line)}
+.detail-label{font-size:10px;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+.detail-value{font:500 18px "Bodoni Moda",serif;text-align:right;color:var(--red)}
+.gifts{font:18px/1.6 "Bodoni Moda",serif;color:var(--red);max-width:450px;margin:0 auto}
+.gifts b{display:block;font:600 10px "Work Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.gift-note{margin-top:18px}
+.note{font:600 20px "Bodoni Moda",serif;color:var(--red);margin:25px 0 4px}
+.rsvp-intro{max-width:420px;margin:0 auto 22px}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px auto;max-width:620px;box-shadow:0 12px 35px #4b0d170d}
+.panel.open{display:block}
+h2{font:600 27px "Bodoni Moda",serif;color:var(--red);margin:0 0 12px}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 6px}
+input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font:inherit}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+.stat{padding:11px;background:#f7eee8;border:1px solid var(--line);border-radius:10px}
+.stat span{display:block;font-size:10px;color:var(--muted)}.stat b{font:26px "Bodoni Moda",serif;color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tools .btn{font-size:11px;padding:10px 13px}
+.tablewrap{overflow:auto}table{width:100%;min-width:420px;border-collapse:collapse;font-size:12px}
+td,th{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}th{color:var(--red)}
+.tag{border-radius:20px;padding:4px 7px;background:#eee;color:#555}.yes{background:#e1f1e6;color:#17643a}.no{background:#f7e1e1;color:#9b2028}
+.footer{text-align:center;padding:30px 16px 38px}.adminlink{border:0;background:none;text-decoration:underline;color:var(--muted);font-size:11px;cursor:pointer}
 .status{margin-top:12px;white-space:pre-wrap}.success{color:#17643a}.error{color:#9b2028}
-@media(max-width:460px){.date>div{padding:3px}.date span{font-size:8px}.time{min-width:53px}}
-@media print{body{background:white}.page{padding:0}.invite{box-shadow:none}.panel,.footer{display:none!important}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.hero .eyebrow,.hero h1,.hero .intro,.hero .quote,.hero .name,.hero .date,.hero .countdown{animation:rise .85s ease-out both}
+.hero h1{animation-delay:.12s}.hero .intro{animation-delay:.22s}.hero .quote{animation-delay:.3s}.hero .name{animation-delay:.38s}.hero .date{animation-delay:.48s}.hero .countdown{animation-delay:.58s}
+@media(max-width:460px){.page{padding-inline:10px}.hero{padding-inline:16px}.date>div{padding:3px}.date span{font-size:8px}.time{min-width:54px}.content-section{padding:54px 18px}.detail-value{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{body{background:white}.page{padding:0}.panel,.footer{display:none!important}}
 </style>
 </head>
 <body>
 <main class="page">
-<section class="invite">
+<section class="hero">
 <div class="deco d1">🎀</div><div class="deco d2">🍒</div><div class="deco d3">🎀</div><div class="deco d4">🍒</div>
-<div class="kiss">💋　♥　💋</div><div class="eyebrow">Uma celebração especial</div>
-<h1>Birthday<br>Party</h1><p class="intro">Tenho o prazer de te convidar para celebrar comigo.</p>
+<div class="kiss">💋　♥　💋</div>
+<div class="eyebrow">Uma celebração especial</div>
+<h1>Birthday Party</h1>
+<p class="intro">Tenho o prazer de te convidar para celebrar comigo.</p>
 <p class="quote">“Doce e alegre… entre rosas, cerejas e boa vibração.”</p>
 <div class="name">Gisel Maira ♡</div>
-<div class="date"><div><span>Dia</span><strong>Domingo<br>17 de Janeiro</strong></div><div><span>Hora</span><strong>19h00</strong></div><div><span>Local</span><strong id="venue">Por anunciar</strong></div></div>
-<div class="countdown"><div class="time"><b id="days">--</b><small>Dias</small></div><div class="time"><b id="hours">--</b><small>Horas</small></div><div class="time"><b id="minutes">--</b><small>Minutos</small></div><div class="time"><b id="seconds">--</b><small>Segundos</small></div></div>
-<div class="gifts"><b>Sugestão de presente</b>Kit de skincare, maquilhagem, acessórios, bolsas e perfumes.</div>
+<div class="date">
+ <div><span>Dia</span><strong>Domingo<br>17 de Janeiro</strong></div>
+ <div><span>Hora</span><strong>19h00</strong></div>
+ <div><span>Local</span><strong id="venue">Por anunciar</strong></div>
+</div>
+<div class="countdown">
+ <div class="time"><b id="days">--</b><small>Dias</small></div>
+ <div class="time"><b id="hours">--</b><small>Horas</small></div>
+ <div class="time"><b id="minutes">--</b><small>Minutos</small></div>
+ <div class="time"><b id="seconds">--</b><small>Segundos</small></div>
+</div>
 <p class="small">A tua presença tornará este dia ainda mais especial.</p>
-<div class="actions"><button class="btn" id="showRsvp">♡ Confirmar presença</button><button class="btn alt" id="share">Partilhar convite</button></div>
-<div class="note">Obs.: Convidado não convida!</div><div class="kiss">♡　💋　♡</div>
+<div class="actions">
+ <button class="btn" id="showRsvp">♡ Confirmar presença</button>
+ <button class="btn alt" id="share">Partilhar convite</button>
+</div>
+<div class="scroll-hint">ROLE PARA DESCOBRIR OS DETALHES ↓</div>
+</section>
+
+<div class="divider"></div>
+<section class="content-section">
+ <div class="kicker">Os detalhes</div>
+ <div class="detail-row"><span class="detail-label">DATA</span><span class="detail-value">Domingo, 17 de Janeiro</span></div>
+ <div class="detail-row"><span class="detail-label">HORÁRIO</span><span class="detail-value">19h00</span></div>
+ <div class="detail-row"><span class="detail-label">LOCAL</span><span class="detail-value">Por anunciar</span></div>
+ <div class="note">Obs.: Convidado não convida!</div>
+</section>
+
+<div class="divider"></div>
+<section class="content-section">
+ <div class="kicker">Sugestões de presente</div>
+ <div class="gifts"><b>Se desejares oferecer um mimo</b>Kit de skincare, maquilhagem, acessórios, bolsas e perfumes.</div>
+ <p class="small gift-note">Qualquer gesto será recebido com carinho. O mais importante é a tua presença.</p>
+</section>
+
+<div class="divider"></div>
+<section class="content-section rsvp-intro">
+ <div class="kicker">Confirmação</div>
+ <p class="small">Confirma a tua presença para podermos preparar tudo com carinho.</p>
+ <div class="actions"><button class="btn" id="showRsvpBottom" type="button">Confirmar presença ♡</button></div>
 </section>
 
 <section class="panel" id="rsvp">
@@ -120,7 +209,9 @@ function errorText(err){
 function countdown(){const n=Math.max(0,target-Date.now()),v={days:Math.floor(n/86400000),hours:Math.floor(n%86400000/3600000),minutes:Math.floor(n%3600000/60000),seconds:Math.floor(n%60000/1000)};Object.entries(v).forEach(([k,x])=>$(k).textContent=String(x).padStart(2,"0"));}
 countdown();setInterval(countdown,1000);
 
-$("showRsvp").onclick=()=>{$("rsvp").classList.toggle("open");$("rsvp").scrollIntoView({behavior:"smooth"});};
+function openRsvp(){$("rsvp").classList.add("open");$("rsvp").scrollIntoView({behavior:"smooth"});}
+$("showRsvp").onclick=openRsvp;
+$("showRsvpBottom").onclick=openRsvp;
 if(token)$("hint").textContent="Este é um convite individual. Preenche os teus dados para responder.";
 function shareLink(url){if(navigator.share)navigator.share({title:"Birthday Party — Gisel Maira",text:"Estás convidado(a) para celebrar comigo!",url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>alert("Link copiado.")).catch(()=>prompt("Copia o link:",url));else prompt("Copia o link:",url);}
 $("share").onclick=()=>shareLink(location.href.split("?")[0]);
