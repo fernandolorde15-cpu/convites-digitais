@@ -34,8 +34,8 @@ section{position:relative}
 .date>div{padding:4px 8px}.date>div+div{border-left:1px solid rgba(228,207,158,.3)}
 .date span{display:block;font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:#d6c7aa;margin-bottom:7px}
 .date strong{font:500 clamp(17px,3.8vw,22px)/1.45 "Bodoni Moda",serif;color:var(--ivory)}
-.countdown{display:flex;justify-content:center;gap:10px;margin:21px auto 23px;flex-wrap:wrap}
-.time{background:rgba(255,255,255,.07);border:1px solid rgba(228,207,158,.34);border-radius:3px;min-width:72px;padding:11px 10px;backdrop-filter:blur(5px)}
+.countdown{display:flex;justify-content:center;gap:12px;margin:25px auto 27px;flex-wrap:nowrap;width:100%;max-width:510px}
+.time{background:rgba(255,255,255,.07);border:1px solid rgba(228,207,158,.38);border-radius:4px;flex:1;min-width:0;max-width:104px;padding:14px 9px;backdrop-filter:blur(5px)}
 .time b{display:block;font:500 31px "Bodoni Moda",serif;color:var(--gold-light)}
 .time small{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#e4dfd3}
 .small{font-size:14px;color:var(--muted);line-height:1.85}
@@ -43,20 +43,24 @@ section{position:relative}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:23px auto}
 .btn{border:1px solid var(--gold);border-radius:3px;padding:14px 25px;background:var(--wine);color:#fffaf0;font-size:14px;letter-spacing:.025em;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .2s,background .2s,border-color .2s;min-height:48px}
 .btn:hover{transform:translateY(-2px);background:var(--wine-dark);border-color:var(--gold-light)}
-.btn.alt{background:transparent;color:var(--gold-light);border-color:rgba(228,207,158,.7)}
+.btn.alt{background:#fffaf0;color:var(--navy);border-color:var(--gold)}
+.hero .btn.alt{background:transparent;color:var(--gold-light);border-color:rgba(228,207,158,.7)}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .scroll-hint{position:absolute;bottom:23px;font-size:9px;letter-spacing:.2em;color:#d8c9aa;opacity:.8}
 .divider{width:72px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto}
-.content-section{max-width:660px;margin:0 auto;padding:76px 34px;text-align:center;background:var(--ivory)}
+.content-section{max-width:660px;margin:0 auto;padding:68px 34px;text-align:center;background:var(--ivory)}
 .kicker{font:500 clamp(29px,5vw,37px)/1.2 "Bodoni Moda",serif;color:var(--wine);margin-bottom:28px}
 .kicker:after{content:"";display:block;width:42px;height:1px;background:var(--gold);margin:17px auto 0}
 .detail-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:17px 0;border-bottom:1px solid var(--line);text-align:left}
 .detail-row:first-of-type{border-top:1px solid var(--line)}
 .detail-label{font-size:11px;letter-spacing:.16em;color:var(--muted);white-space:nowrap;font-weight:700}
 .detail-value{font:500 21px/1.4 "Bodoni Moda",serif;text-align:right;color:var(--navy)}
-.note{font:500 21px "Bodoni Moda",serif;color:var(--wine);margin:29px 0 4px}
-.gifts{font:21px/1.8 "Bodoni Moda",serif;color:var(--navy);max-width:470px;margin:0 auto}
-.gifts b{display:block;font:700 11px "Work Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--wine);margin-bottom:13px}
+.note{font:600 15px/1.6 "Work Sans",sans-serif;letter-spacing:.035em;color:var(--wine);margin:28px 0 4px}
+.gifts{font:20px/1.65 "Bodoni Moda",serif;color:var(--navy);max-width:470px;margin:0 auto}
+.gifts b{display:block;font:700 11px "Work Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);margin-bottom:16px}
+.gift-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;text-align:left}
+.gift-list li{padding:10px 12px;border:1px solid rgba(198,161,91,.35);background:rgba(255,255,255,.55);border-radius:3px;font:500 17px/1.45 "Bodoni Moda",serif}
+.gift-list li:before{content:"◆";font:9px "Work Sans",sans-serif;color:var(--gold);margin-right:9px;vertical-align:2px}
 .gift-note{margin-top:18px}
 .rsvp-intro{padding-bottom:54px}
 .panel{display:none;background:var(--paper);border:1px solid rgba(198,161,91,.55);border-radius:4px;padding:clamp(23px,5vw,38px);margin:22px auto;max-width:660px;box-shadow:0 18px 50px rgba(16,29,53,.09)}
@@ -68,16 +72,18 @@ input:focus,select:focus{outline:3px solid rgba(198,161,91,.2);border-color:var(
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:15px 0}
 .stat{padding:13px;background:#f4f0e8;border:1px solid var(--line);border-radius:3px}
 .stat span{display:block;font-size:10px;color:var(--muted);letter-spacing:.08em}.stat b{font:27px "Bodoni Moda",serif;color:var(--wine)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}.tools .btn{font-size:11px;padding:10px 13px;min-height:40px}
-.tablewrap{overflow:auto}table{width:100%;min-width:420px;border-collapse:collapse;font-size:12px}
-td,th{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}th{color:var(--wine)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}.tools .btn{font-size:12px;padding:11px 14px;min-height:42px}.tools .btn.alt{color:var(--navy);background:#fffaf0;border-color:#b89550}
+.tablewrap{width:100%;overflow:visible}table{width:100%;min-width:0;border-collapse:collapse;font-size:13px;table-layout:fixed}
+td,th{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{color:var(--wine)}
+.duplicate-note{margin:10px 0 0;padding:10px 12px;background:#fff5e6;border-left:3px solid var(--gold);color:#6d4b17;font-size:12px;line-height:1.55}
 .tag{border-radius:2px;padding:4px 7px;background:#eee;color:#555}.yes{background:#e1f1e6;color:#17643a}.no{background:#f7e1e1;color:#9b2028}
 .footer{text-align:center;padding:38px 16px 44px}.adminlink{border:0;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--muted);font-size:12px;cursor:pointer}
 .status{margin-top:12px;white-space:pre-wrap}.success{color:#17643a}.error{color:#9b2028}
 @keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
 .hero .eyebrow,.hero h1,.hero .intro,.hero .quote,.hero .name,.hero .age-mark,.hero .date,.hero .countdown{animation:rise .8s ease-out both}
 .hero h1{animation-delay:.1s}.hero .intro{animation-delay:.18s}.hero .quote{animation-delay:.25s}.hero .name{animation-delay:.32s}.hero .age-mark{animation-delay:.38s}.hero .date{animation-delay:.44s}.hero .countdown{animation-delay:.5s}
-@media(max-width:480px){.page{padding-inline:9px}.hero{padding:62px 17px 78px}.hero:before{inset:11px}.date>div{padding:5px 3px}.date span{font-size:9px;letter-spacing:.12em}.date strong{font-size:16px}.time{min-width:61px;padding:10px 7px}.time b{font-size:27px}.time small{font-size:8px}.content-section{padding:62px 19px}.detail-label{font-size:9px}.detail-value{font-size:18px}.small{font-size:14px}.btn{font-size:13px;padding:13px 18px}.name{font-size:clamp(62px,16vw,88px)}}
+@media(max-width:560px){.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%}.tablewrap thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.tablewrap tr{padding:9px 0;border-bottom:1px solid var(--line)}.tablewrap td{display:grid;grid-template-columns:minmax(92px,34%) 1fr;gap:9px;padding:5px 3px;border:0;font-size:13px}.tablewrap td:before{content:attr(data-label);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.tablewrap td[colspan]:before{content:none}.gift-list{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.page{padding-inline:9px}.hero{padding:62px 17px 78px}.hero:before{inset:11px}.date>div{padding:5px 3px}.date span{font-size:9px;letter-spacing:.12em}.date strong{font-size:16px}.countdown{gap:7px;margin:22px auto}.time{min-width:0;padding:11px 5px}.time b{font-size:clamp(23px,7vw,29px)}.time small{font-size:8px}.content-section{padding:56px 19px}.gift-list{gap:8px}.gift-list li{font-size:16px;padding:10px 9px}.detail-label{font-size:9px}.detail-value{font-size:18px}.small{font-size:14px}.btn{font-size:13px;padding:13px 18px}.name{font-size:clamp(62px,16vw,88px)}}
 button:focus-visible,a:focus-visible{outline:3px solid rgba(198,161,91,.45);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media print{body{background:white}.page{padding:0}.panel,.footer{display:none!important}}
@@ -118,13 +124,13 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(198,161,91,.45);outl
  <div class="detail-row"><span class="detail-label">DATA</span><span class="detail-value">Domingo, 17 de Janeiro</span></div>
  <div class="detail-row"><span class="detail-label">HORÁRIO</span><span class="detail-value">19h00</span></div>
  <div class="detail-row"><span class="detail-label">LOCAL</span><span class="detail-value">Por anunciar</span></div>
- <div class="note">Obs.: Convidado não convida!</div>
+ <div class="note">Convite pessoal e intransmissível.</div>
 </section>
 
 <div class="divider"></div>
 <section class="content-section">
  <div class="kicker">Um gesto especial</div>
- <div class="gifts"><b>Se desejares oferecer um mimo</b>Kit de skincare, maquilhagem, acessórios, bolsas e perfumes.</div>
+ <div class="gifts"><b>Se desejares oferecer um mimo</b><ul class="gift-list"><li>Perfumes</li><li>Bolsas</li><li>Sapatilhas — tamanho 39</li><li>Sandálias — tamanho 38</li><li>Saltos — tamanho 39</li><li>Roupas — tamanho S</li></ul></div>
  <p class="small gift-note">Qualquer gesto será recebido com carinho. O mais importante é a tua presença.</p>
 </section>
 
@@ -166,7 +172,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(198,161,91,.45);outl
 </div>
 <p class="small" id="rsvpState"></p><p class="small" id="linkresult"></p>
 <h2 style="font-size:21px;margin-top:20px">Respostas recebidas</h2>
-<div class="tablewrap"><table><thead><tr><th>Nome</th><th>Telemóvel</th><th>Origem</th><th>Resposta</th></tr></thead><tbody id="guestRows"></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Nome</th><th>Telemóvel</th><th>Origem</th><th>Resposta</th></tr></thead><tbody id="guestRows"></tbody></table></div><p id="duplicateNotice" class="duplicate-note" hidden></p>
 <h2 style="font-size:21px;margin-top:20px">Visitas recentes</h2>
 <div class="tablewrap"><table><thead><tr><th>Data/hora</th><th>Origem</th></tr></thead><tbody id="visitRows"></tbody></table></div>
 </div>
@@ -253,9 +259,14 @@ function stopListeners(){adminUnsubs.forEach(fn=>fn());adminUnsubs=[];}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function renderAdmin(rsvps={},visits={}){
   const replies=Object.values(rsvps),v=Object.values(visits),yes=replies.filter(x=>x.attendance==="yes"),no=replies.filter(x=>x.attendance==="no");
+  const phoneKey=x=>String(x.phone||"").replace(/\D/g,"");
+  const counts={};replies.forEach(x=>{const k=phoneKey(x);if(k)counts[k]=(counts[k]||0)+1;});
+  const duplicated=Object.entries(counts).filter(([,n])=>n>1);
   $("visitsN").textContent=v.length;$("repliesN").textContent=replies.length;$("yesN").textContent=yes.length;$("noN").textContent=no.length;
-  $("guestRows").innerHTML=replies.length?replies.sort((a,b)=>(b.at||0)-(a.at||0)).map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.origin)}</td><td><span class="tag ${x.attendance}">${x.attendance==="yes"?"Confirmado":"Não participa"}</span></td></tr>`).join(""):'<tr><td colspan="4">Ainda não existem respostas.</td></tr>';
-  $("visitRows").innerHTML=v.sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,60).map(x=>`<tr><td>${x.at?new Date(x.at).toLocaleString("pt-MZ"):"—"}</td><td>${esc(x.origin)}</td></tr>`).join("");
+  $("guestRows").innerHTML=replies.length?replies.sort((a,b)=>(b.at||0)-(a.at||0)).map(x=>{const dup=phoneKey(x)&&counts[phoneKey(x)]>1;return `<tr><td data-label="Nome">${esc(x.name)}</td><td data-label="Telemóvel">${esc(x.phone)}${dup?' <span class="tag">Possível duplicado</span>':''}</td><td data-label="Origem">${esc(x.origin)}</td><td data-label="Resposta"><span class="tag ${x.attendance}">${x.attendance==="yes"?"Confirmado":"Não participa"}</span></td></tr>`;}).join(""):'<tr><td colspan="4">Ainda não existem respostas.</td></tr>';
+  $("duplicateNotice").hidden=!duplicated.length;
+  $("duplicateNotice").textContent=duplicated.length?`Atenção: ${duplicated.length} número(s) aparecem em mais de uma resposta. Verifica manualmente antes de considerar os registos duplicados. Nenhuma resposta foi apagada.`:"";
+  $("visitRows").innerHTML=v.sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,60).map(x=>`<tr><td data-label="Data/hora">${x.at?new Date(x.at).toLocaleString("pt-MZ"):"—"}</td><td data-label="Origem">${esc(x.origin)}</td></tr>`).join("");
 }
 function startListeners(){
   stopListeners();let rsvps={},visits={};
