@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d35">
+<title>Birthday Party — Gisel Maira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Great+Vibes&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --navy:#101d35;--navy-2:#1b2c4b;--wine:#741f35;--wine-dark:#501326;
+ --gold:#c6a15b;--gold-light:#e4cf9e;--ivory:#fbf8f1;--paper:#fffdf8;
+ --ink:#202b3d;--muted:#697184;--line:rgba(116,31,53,.16);--soft:#f2ece2;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;background:linear-gradient(180deg,#f3efe7 0%,#e9e5dd 100%);color:var(--ink);font-family:"Work Sans",sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden}
+.page{width:100%;max-width:820px;margin:auto;padding:0 18px 38px}
+section{position:relative}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:72px 24px 82px;background:radial-gradient(ellipse 75% 55% at 50% 0%,rgba(198,161,91,.18),transparent 72%),linear-gradient(145deg,var(--navy) 0%,#17223b 48%,var(--wine-dark) 100%);color:var(--ivory);overflow:hidden;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:18px;border:1px solid rgba(228,207,158,.48);pointer-events:none;z-index:-1}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(228,207,158,.16);border-radius:50%;box-shadow:0 0 0 28px rgba(228,207,158,.035),0 0 0 58px rgba(228,207,158,.025);top:-210px;right:-150px;pointer-events:none;z-index:-1}
+.ornament{width:76px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 24px;position:relative}
+.ornament:after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);font-size:11px;color:var(--gold);background:var(--navy);padding:0 9px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.28em;color:var(--gold-light);font-weight:700}
+.hero h1{font:500 clamp(42px,9vw,72px)/1.08 "Bodoni Moda",serif;color:var(--ivory);margin:18px 0 8px;letter-spacing:.015em}
+.intro,.quote{font:400 clamp(18px,4vw,23px)/1.55 "Bodoni Moda",serif;color:#eee6d8;max-width:470px;margin:12px auto}
+.quote{font-style:italic;color:var(--gold-light);font-size:clamp(17px,3.7vw,21px)}
+.name{font:clamp(66px,15vw,108px)/1.15 "Great Vibes",cursive;color:var(--gold-light);margin:12px 0 7px;text-shadow:0 5px 24px rgba(0,0,0,.18)}
+.age-mark{display:inline-flex;align-items:center;gap:10px;border-block:1px solid rgba(228,207,158,.48);padding:8px 20px;margin:5px auto 14px;color:var(--gold-light);font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+.date{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;max-width:560px;border-block:1px solid rgba(228,207,158,.38);margin:22px 0;padding:17px 0}
+.date>div{padding:4px 8px}.date>div+div{border-left:1px solid rgba(228,207,158,.3)}
+.date span{display:block;font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:#d6c7aa;margin-bottom:7px}
+.date strong{font:500 clamp(17px,3.8vw,22px)/1.45 "Bodoni Moda",serif;color:var(--ivory)}
+.countdown{display:flex;justify-content:center;gap:12px;margin:25px auto 27px;flex-wrap:nowrap;width:100%;max-width:510px}
+.time{background:rgba(255,255,255,.07);border:1px solid rgba(228,207,158,.38);border-radius:4px;flex:1;min-width:0;max-width:104px;padding:14px 9px;backdrop-filter:blur(5px)}
+.time b{display:block;font:500 31px "Bodoni Moda",serif;color:var(--gold-light)}
+.time small{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#e4dfd3}
+.small{font-size:14px;color:var(--muted);line-height:1.85}
+.hero .small{color:#e0d9cc}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:23px auto}
+.btn{border:1px solid var(--gold);border-radius:3px;padding:14px 25px;background:var(--wine);color:#fffaf0;font-size:14px;letter-spacing:.025em;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .2s,background .2s,border-color .2s;min-height:48px}
+.btn:hover{transform:translateY(-2px);background:var(--wine-dark);border-color:var(--gold-light)}
+.btn.alt{background:#fffaf0;color:var(--navy);border-color:var(--gold)}
+.hero .btn.alt{background:transparent;color:var(--gold-light);border-color:rgba(228,207,158,.7)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.scroll-hint{position:absolute;bottom:23px;font-size:9px;letter-spacing:.2em;color:#d8c9aa;opacity:.8}
+.divider{width:72px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto}
+.content-section{max-width:660px;margin:0 auto;padding:68px 34px;text-align:center;background:var(--ivory)}
+.kicker{font:500 clamp(29px,5vw,37px)/1.2 "Bodoni Moda",serif;color:var(--wine);margin-bottom:28px}
+.kicker:after{content:"";display:block;width:42px;height:1px;background:var(--gold);margin:17px auto 0}
+.detail-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:17px 0;border-bottom:1px solid var(--line);text-align:left}
+.detail-row:first-of-type{border-top:1px solid var(--line)}
+.detail-label{font-size:11px;letter-spacing:.16em;color:var(--muted);white-space:nowrap;font-weight:700}
+.detail-value{font:500 21px/1.4 "Bodoni Moda",serif;text-align:right;color:var(--navy)}
+.note{font:600 15px/1.6 "Work Sans",sans-serif;letter-spacing:.035em;color:var(--wine);margin:28px 0 4px}
+.gifts{font:20px/1.65 "Bodoni Moda",serif;color:var(--navy);max-width:470px;margin:0 auto}
+.gifts b{display:block;font:700 11px "Work Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);margin-bottom:16px}
+.gift-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;text-align:left}
+.gift-list li{padding:10px 12px;border:1px solid rgba(198,161,91,.35);background:rgba(255,255,255,.55);border-radius:3px;font:500 17px/1.45 "Bodoni Moda",serif}
+.gift-list li:before{content:"◆";font:9px "Work Sans",sans-serif;color:var(--gold);margin-right:9px;vertical-align:2px}
+.gift-note{margin-top:18px}
+.rsvp-intro{padding-bottom:54px}
+.panel{display:none;background:var(--paper);border:1px solid rgba(198,161,91,.55);border-radius:4px;padding:clamp(23px,5vw,38px);margin:22px auto;max-width:660px;box-shadow:0 18px 50px rgba(16,29,53,.09)}
+.panel.open{display:block}
+h2{font:500 31px/1.25 "Bodoni Moda",serif;color:var(--wine);margin:0 0 12px}
+label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:14px 0 7px}
+input,select{width:100%;padding:15px 14px;border:1px solid rgba(16,29,53,.2);border-radius:3px;background:#fff;color:var(--ink);font:inherit;font-size:16px;min-height:52px}
+input:focus,select:focus{outline:3px solid rgba(198,161,91,.2);border-color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:15px 0}
+.stat{padding:13px;background:#f4f0e8;border:1px solid var(--line);border-radius:3px}
+.stat span{display:block;font-size:10px;color:var(--muted);letter-spacing:.08em}.stat b{font:27px "Bodoni Moda",serif;color:var(--wine)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}.tools .btn{font-size:12px;padding:11px 14px;min-height:42px}.tools .btn.alt{color:var(--navy);background:#fffaf0;border-color:#b89550}
+.tablewrap{width:100%;overflow:visible}table{width:100%;min-width:0;border-collapse:collapse;font-size:13px;table-layout:fixed}
+td,th{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{color:var(--wine)}
+.duplicate-note{margin:10px 0 0;padding:10px 12px;background:#fff5e6;border-left:3px solid var(--gold);color:#6d4b17;font-size:12px;line-height:1.55}
+.tag{border-radius:2px;padding:4px 7px;background:#eee;color:#555}.yes{background:#e1f1e6;color:#17643a}.no{background:#f7e1e1;color:#9b2028}
+.footer{text-align:center;padding:38px 16px 44px}.adminlink{border:0;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--muted);font-size:12px;cursor:pointer}
+.status{margin-top:12px;white-space:pre-wrap}.success{color:#17643a}.error{color:#9b2028}
+@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.hero .eyebrow,.hero h1,.hero .intro,.hero .quote,.hero .name,.hero .age-mark,.hero .date,.hero .countdown{animation:rise .8s ease-out both}
+.hero h1{animation-delay:.1s}.hero .intro{animation-delay:.18s}.hero .quote{animation-delay:.25s}.hero .name{animation-delay:.32s}.hero .age-mark{animation-delay:.38s}.hero .date{animation-delay:.44s}.hero .countdown{animation-delay:.5s}
+@media(max-width:560px){.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%}.tablewrap thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.tablewrap tr{padding:9px 0;border-bottom:1px solid var(--line)}.tablewrap td{display:grid;grid-template-columns:minmax(92px,34%) 1fr;gap:9px;padding:5px 3px;border:0;font-size:13px}.tablewrap td:before{content:attr(data-label);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.tablewrap td[colspan]:before{content:none}.gift-list{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.page{padding-inline:9px}.hero{padding:62px 17px 78px}.hero:before{inset:11px}.date>div{padding:5px 3px}.date span{font-size:9px;letter-spacing:.12em}.date strong{font-size:16px}.countdown{gap:7px;margin:22px auto}.time{min-width:0;padding:11px 5px}.time b{font-size:clamp(23px,7vw,29px)}.time small{font-size:8px}.content-section{padding:56px 19px}.gift-list{gap:8px}.gift-list li{font-size:16px;padding:10px 9px}.detail-label{font-size:9px}.detail-value{font-size:18px}.small{font-size:14px}.btn{font-size:13px;padding:13px 18px}.name{font-size:clamp(62px,16vw,88px)}}
+button:focus-visible,a:focus-visible{outline:3px solid rgba(198,161,91,.45);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{body{background:white}.page{padding:0}.panel,.footer{display:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+<section class="hero">
+<div class="ornament" aria-hidden="true"></div>
+<div class="eyebrow">Uma noite para celebrar</div>
+<h1>Birthday Celebration</h1>
+<p class="intro">Uma ocasião especial merece ser celebrada com pessoas especiais.</p>
+<p class="quote">“Elegância, alegria e memórias que ficam.”</p>
+<div class="name">Gisel Maira</div>
+<div class="age-mark">22 anos · Uma nova história</div>
+<div class="date">
+ <div><span>Dia</span><strong>Domingo<br>17 de Janeiro</strong></div>
+ <div><span>Hora</span><strong>19h00</strong></div>
+ <div><span>Local</span><strong id="venue">Por anunciar</strong></div>
+</div>
+<div class="countdown">
+ <div class="time"><b id="days">--</b><small>Dias</small></div>
+ <div class="time"><b id="hours">--</b><small>Horas</small></div>
+ <div class="time"><b id="minutes">--</b><small>Minutos</small></div>
+ <div class="time"><b id="seconds">--</b><small>Segundos</small></div>
+</div>
+<p class="small">A tua presença tornará esta celebração ainda mais memorável.</p>
+<div class="actions">
+ <button class="btn" id="showRsvp">♡ Confirmar presença</button>
+ <button class="btn alt" id="share">Partilhar convite</button>
+</div>
+<div class="scroll-hint">ROLE PARA DESCOBRIR OS DETALHES ↓</div>
+</section>
+
+<div class="divider"></div>
+<section class="content-section">
+ <div class="kicker">Os detalhes</div>
+ <div class="detail-row"><span class="detail-label">DATA</span><span class="detail-value">Domingo, 17 de Janeiro</span></div>
+ <div class="detail-row"><span class="detail-label">HORÁRIO</span><span class="detail-value">19h00</span></div>
+ <div class="detail-row"><span class="detail-label">LOCAL</span><span class="detail-value">Por anunciar</span></div>
+ <div class="note">Convite pessoal e intransmissível.</div>
+</section>
+
+<div class="divider"></div>
+<section class="content-section">
+ <div class="kicker">Um gesto especial</div>
+ <div class="gifts"><b>Se desejares oferecer um mimo</b><ul class="gift-list"><li>Kit de skincare</li><li>Maquilhagem</li><li>Acessórios</li><li>Bolsas</li><li>Perfumes</li><li>Sapatilhas — tamanho 39</li><li>Sandálias — tamanho 38</li><li>Saltos — tamanho 39</li><li>Roupas — tamanho S</li></ul></div>
+ <p class="small gift-note">Qualquer gesto será recebido com carinho. O mais importante é a tua presença.</p>
+</section>
+
+<div class="divider"></div>
+<section class="content-section rsvp-intro">
+ <div class="kicker">Reserva este momento</div>
+ <p class="small">Confirma a tua presença para podermos preparar tudo com carinho.</p>
+ <div class="actions"><button class="btn" id="showRsvpBottom" type="button">Confirmar presença ♡</button></div>
+</section>
+
+<section class="panel" id="rsvp">
+<h2>Confirma a tua presença</h2><p class="small" id="hint">Preenche os três campos para responder ao convite.</p>
+<form id="form">
+<label for="guestName">Nome completo</label><input id="guestName" name="name" maxlength="90" required autocomplete="name" placeholder="O teu nome">
+<label for="guestPhone">Número de telemóvel</label><input id="guestPhone" name="phone" type="tel" maxlength="30" required autocomplete="tel" placeholder="O teu número">
+<label for="attendance">Vais participar?</label><select id="attendance" name="attendance"><option value="yes">Sim, confirmo presença</option><option value="no">Não poderei participar</option></select>
+<div class="actions"><button class="btn" id="submitBtn" type="submit">Enviar resposta</button></div>
+<div id="message" class="small status" role="status"></div>
+<div id="whatsappArea" class="actions" hidden><a class="btn" id="whatsappLink" target="_blank" rel="noopener">Enviar mensagem pelo WhatsApp</a></div>
+</form></section>
+
+<section class="panel" id="admin">
+<h2>Painel do evento</h2>
+<div id="loginBox">
+<p class="small">Acesso reservado à administração.</p>
+<form id="loginForm">
+<label for="adminEmail">E-mail</label><input id="adminEmail" type="email" required autocomplete="username">
+<label for="adminPassword">Palavra-passe</label><input id="adminPassword" type="password" required autocomplete="current-password">
+<div class="actions"><button class="btn" type="submit">Entrar</button></div>
+</form><p id="loginMessage" class="small status" role="status"></p>
+</div>
+<div id="adminContent" hidden>
+<p class="small">Sessão administrativa activa.</p>
+<div class="stats">
+<div class="stat"><span>Visitas</span><b id="visitsN">0</b></div><div class="stat"><span>Respostas</span><b id="repliesN">0</b></div><div class="stat"><span>Confirmados</span><b id="yesN">0</b></div><div class="stat"><span>Recusaram</span><b id="noN">0</b></div>
+</div>
+<div class="tools">
+<button class="btn" id="general">Copiar link geral</button><button class="btn alt" id="individual">Gerar link individual</button><button class="btn alt" id="csv">Exportar CSV</button><button class="btn alt" id="toggleRsvp">Fechar confirmações</button><button class="btn alt" id="logout">Terminar sessão</button>
+</div>
+<p class="small" id="rsvpState"></p><p class="small" id="linkresult"></p>
+<h2 style="font-size:21px;margin-top:20px">Respostas recebidas</h2>
+<div class="tablewrap"><table><thead><tr><th>Nome</th><th>Telemóvel</th><th>Origem</th><th>Resposta</th></tr></thead><tbody id="guestRows"></tbody></table></div><p id="duplicateNotice" class="duplicate-note" hidden></p>
+<h2 style="font-size:21px;margin-top:20px">Visitas recentes</h2>
+<div class="tablewrap"><table><thead><tr><th>Data/hora</th><th>Origem</th></tr></thead><tbody id="visitRows"></tbody></table></div>
+</div>
+<button class="btn alt" id="close" style="margin-top:15px">Fechar painel</button>
+</section>
+<footer class="footer"><button class="adminlink" id="adminBtn">Administração do evento</button><p class="small">Convite digital • Gisel Maira • 17.01.2027</p></footer>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { getDatabase, ref, get, set, update, push, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDpb2RmZxE5BO9_olkf1Gn4K3rqmqnRsKg",
+  authDomain: "convites-digitais-1f97b.firebaseapp.com",
+  databaseURL: "https://convites-digitais-1f97b-default-rtdb.firebaseio.com",
+  projectId: "convites-digitais-1f97b",
+  storageBucket: "convites-digitais-1f97b.firebasestorage.app",
+  messagingSenderId: "85718405494",
+  appId: "1:85718405494:web:d96c8ebaf5df1fff3e2a57"
+};
+const ADMIN_UIDS = ["ZwFYM57eazPut3cLqwazqJK42jn1","ytWYQHOMtIMMjfunAsOLAtX8kb92"];
+const EVENT_PATH = "events/gisel-maira";
+const WHATSAPP = "258840396784";
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getDatabase(app);
+const $ = id => document.getElementById(id);
+const token = new URLSearchParams(location.search).get("c");
+const target = new Date("2027-01-17T19:00:00");
+let rsvpOpen = false, adminUnsubs = [];
+
+function showMessage(id,text,type=""){const el=$(id);el.textContent=text;el.className="small status "+type;}
+function errorText(err){
+  console.error(err);
+  if(err?.code==="PERMISSION_DENIED"||err?.code==="database/permission-denied") return "O Firebase recusou a operação. Verifica as regras de acesso publicadas.";
+  if(err?.code==="auth/unauthorized-domain") return "Este domínio não está autorizado no Firebase Authentication.";
+  if(err?.code==="auth/network-request-failed") return "Falha de ligação. Verifica a Internet e tenta novamente.";
+  return "Não foi possível concluir a operação. Código: "+(err?.code||err?.message||"erro desconhecido");
+}
+function countdown(){const n=Math.max(0,target-Date.now()),v={days:Math.floor(n/86400000),hours:Math.floor(n%86400000/3600000),minutes:Math.floor(n%3600000/60000),seconds:Math.floor(n%60000/1000)};Object.entries(v).forEach(([k,x])=>$(k).textContent=String(x).padStart(2,"0"));}
+countdown();setInterval(countdown,1000);
+
+function openRsvp(){$("rsvp").classList.add("open");$("rsvp").scrollIntoView({behavior:"smooth"});}
+$("showRsvp").onclick=openRsvp;
+$("showRsvpBottom").onclick=openRsvp;
+if(token)$("hint").textContent="Este é um convite individual. Preenche os teus dados para responder.";
+function shareLink(url){if(navigator.share)navigator.share({title:"Birthday Party — Gisel Maira",text:"Estás convidado(a) para celebrar comigo!",url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>alert("Link copiado.")).catch(()=>prompt("Copia o link:",url));else prompt("Copia o link:",url);}
+$("share").onclick=()=>shareLink(location.href.split("?")[0]);
+
+onValue(ref(db,EVENT_PATH+"/settings/rsvpOpen"),snap=>{
+  rsvpOpen=snap.exists()&&snap.val()===true;
+  $("showRsvp").disabled=!rsvpOpen;
+  $("showRsvpBottom").disabled=!rsvpOpen;
+  $("hint").textContent=rsvpOpen?(token?"Este é um convite individual. Preenche os teus dados para responder.":"Preenche os três campos para responder ao convite."):"As confirmações de presença estão encerradas neste momento.";
+});
+async function ensureAnonymous(){if(!auth.currentUser)await signInAnonymously(auth);return auth.currentUser;}
+async function recordVisit(){try{const user=await ensureAnonymous(),visit=push(ref(db,EVENT_PATH+"/visits"));await set(visit,{at:serverTimestamp(),origin:token?"Individual":"Geral",visitorUid:user.uid});}catch(err){console.warn("Visita não registada:",err);}}
+recordVisit();
+
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();const btn=$("submitBtn");btn.disabled=true;$("whatsappArea").hidden=true;showMessage("message","A guardar a tua resposta…");
+  try{
+    const user=await ensureAnonymous(),name=$("guestName").value.trim(),phone=$("guestPhone").value.trim(),attendance=$("attendance").value;
+    if(!name||!phone)throw new Error("Preenche o nome e o número de telemóvel.");
+    const setting=await get(ref(db,EVENT_PATH+"/settings/rsvpOpen"));
+    if(!setting.exists()||setting.val()!==true)throw new Error("As confirmações estão encerradas.");
+    const record={name,phone,companions:0,attendance,notes:"",origin:token?"Individual":"Geral",at:serverTimestamp(),createdBy:user.uid};
+    let id;
+    if(token){const guest=await get(ref(db,EVENT_PATH+"/guests/"+token));if(!guest.exists())throw new Error("Este link individual não é válido ou já não está activo.");id="guest_"+token;record.token=token;}
+    else{id="public_"+user.uid;}
+    await set(ref(db,EVENT_PATH+"/rsvps/"+id),record);
+    showMessage("message","Resposta guardada com sucesso. Obrigado!","success");
+    const reply=attendance==="yes"?"Sim, confirmo a minha presença.":"Não poderei participar.";
+    const text=`Olá! Sou ${name}. ${reply} Convite: aniversário da Gisel Maira, 17 de Janeiro de 2027 às 19h00.`;
+    $("whatsappLink").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(text);$("whatsappArea").hidden=false;
+    $("form").reset();
+  }catch(err){showMessage("message",err.message&&!err.code?err.message:errorText(err),"error");}
+  finally{btn.disabled=false;}
+});
+
+$("adminBtn").onclick=()=>{$("admin").classList.add("open");$("admin").scrollIntoView({behavior:"smooth"});};
+$("close").onclick=()=>$("admin").classList.remove("open");
+function stopListeners(){adminUnsubs.forEach(fn=>fn());adminUnsubs=[];}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderAdmin(rsvps={},visits={}){
+  const replies=Object.values(rsvps),v=Object.values(visits),yes=replies.filter(x=>x.attendance==="yes"),no=replies.filter(x=>x.attendance==="no");
+  const phoneKey=x=>String(x.phone||"").replace(/\D/g,"");
+  const counts={};replies.forEach(x=>{const k=phoneKey(x);if(k)counts[k]=(counts[k]||0)+1;});
+  const duplicated=Object.entries(counts).filter(([,n])=>n>1);
+  $("visitsN").textContent=v.length;$("repliesN").textContent=replies.length;$("yesN").textContent=yes.length;$("noN").textContent=no.length;
+  $("guestRows").innerHTML=replies.length?replies.sort((a,b)=>(b.at||0)-(a.at||0)).map(x=>{const dup=phoneKey(x)&&counts[phoneKey(x)]>1;return `<tr><td data-label="Nome">${esc(x.name)}</td><td data-label="Telemóvel">${esc(x.phone)}${dup?' <span class="tag">Possível duplicado</span>':''}</td><td data-label="Origem">${esc(x.origin)}</td><td data-label="Resposta"><span class="tag ${x.attendance}">${x.attendance==="yes"?"Confirmado":"Não participa"}</span></td></tr>`;}).join(""):'<tr><td colspan="4">Ainda não existem respostas.</td></tr>';
+  $("duplicateNotice").hidden=!duplicated.length;
+  $("duplicateNotice").textContent=duplicated.length?`Atenção: ${duplicated.length} número(s) aparecem em mais de uma resposta. Verifica manualmente antes de considerar os registos duplicados. Nenhuma resposta foi apagada.`:"";
+  $("visitRows").innerHTML=v.sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,60).map(x=>`<tr><td data-label="Data/hora">${x.at?new Date(x.at).toLocaleString("pt-MZ"):"—"}</td><td data-label="Origem">${esc(x.origin)}</td></tr>`).join("");
+}
+function startListeners(){
+  stopListeners();let rsvps={},visits={};
+  adminUnsubs.push(onValue(ref(db,EVENT_PATH+"/rsvps"),s=>{rsvps=s.val()||{};renderAdmin(rsvps,visits);}));
+  adminUnsubs.push(onValue(ref(db,EVENT_PATH+"/visits"),s=>{visits=s.val()||{};renderAdmin(rsvps,visits);}));
+  adminUnsubs.push(onValue(ref(db,EVENT_PATH+"/settings/rsvpOpen"),s=>{const open=s.exists()&&s.val()===true;$("rsvpState").textContent=open?"Confirmações abertas.":"Confirmações encerradas.";$("toggleRsvp").textContent=open?"Fechar confirmações":"Abrir confirmações";}));
+}
+onAuthStateChanged(auth,user=>{
+  const admin=!!user&&ADMIN_UIDS.includes(user.uid);
+  $("loginBox").hidden=admin;$("adminContent").hidden=!admin;
+  if(admin)startListeners();else stopListeners();
+});
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();showMessage("loginMessage","A iniciar sessão…");
+  try{const cred=await signInWithEmailAndPassword(auth,$("adminEmail").value.trim(),$("adminPassword").value);if(!ADMIN_UIDS.includes(cred.user.uid)){await signOut(auth);throw new Error("Esta conta não tem autorização de administração.");}$("adminPassword").value="";showMessage("loginMessage","Sessão iniciada.","success");}
+  catch(err){showMessage("loginMessage",err.message&&!err.code?err.message:errorText(err),"error");}
+});
+$("logout").onclick=async()=>{stopListeners();await signOut(auth);try{await signInAnonymously(auth);}catch(err){console.warn(err);}};
+$("toggleRsvp").onclick=async()=>{try{const s=await get(ref(db,EVENT_PATH+"/settings/rsvpOpen")),next=!(s.exists()&&s.val()===true);await update(ref(db,EVENT_PATH+"/settings"),{rsvpOpen:next});}catch(err){alert(errorText(err));}};
+$("general").onclick=()=>shareLink(location.href.split("?")[0]);
+$("individual").onclick=async()=>{
+  const name=prompt("Nome do convidado para identificar o link:");if(!name||!name.trim())return;
+  try{const user=auth.currentUser;if(!user||!["ZwFYM57eazPut3cLqwazqJK42jn1","ytWYQHOMtIMMjfunAsOLAtX8kb92"].includes(user.uid))throw new Error("Sessão administrativa necessária.");
+    const bytes=crypto.getRandomValues(new Uint8Array(24)),t=[...bytes].map(x=>x.toString(16).padStart(2,"0")).join("");
+    await set(ref(db,EVENT_PATH+"/guests/"+t),{name:name.trim(),createdAt:serverTimestamp()});
+    const url=location.href.split("?")[0]+"?c="+t;$("linkresult").textContent="Link individual criado para "+name.trim()+": "+url;
+    if(navigator.clipboard)await navigator.clipboard.writeText(url);
+  }catch(err){$("linkresult").textContent=err.message&&!err.code?err.message:errorText(err);}
+};
+$("csv").onclick=async()=>{
+  try{const snap=await get(ref(db,EVENT_PATH+"/rsvps")),data=Object.values(snap.val()||{}),rows=[["Nome","Telemóvel","Origem","Presença","Data"],...data.map(x=>[x.name,x.phone,x.origin,x.attendance==="yes"?"Confirmado":"Não participa",x.at?new Date(x.at).toLocaleString("pt-MZ"):""])];
+    const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="respostas-gisel-maira.csv";a.click();URL.revokeObjectURL(url);
+  }catch(err){alert(errorText(err));}
+};
+</script>
+</body>
+</html>
